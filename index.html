@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iCare Banyuwangi — Premium iPhone Service Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <!-- Three.js Canvas (fixed background) -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <p>Memuat Model...</p>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">
+        <span class="logo-i">i</span>Care
+        <span class="logo-city">Banyuwangi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#cta">Kontak</a></li>
+        <li>
+          <a href="https://wa.me/6281234567890" class="nav-wa" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Scroll Container -->
+  <div id="scroll-container">
+
+    <!-- Section 1: Hero — content LEFT, iPhone RIGHT -->
+    <section id="hero" class="panel">
+      <div class="panel-content">
+        <span class="label">✦ Premium iPhone Service Center</span>
+        <h1 class="hero-title">
+          Ahli iPhone<br>
+          <em>Terpercaya</em><br>
+          di Banyuwangi
+        </h1>
+        <p class="hero-sub">
+          Perbaikan profesional dengan spare part original.<br>
+          Garansi resmi 90 hari untuk setiap servis.
+        </p>
+        <div class="hero-cta">
+          <a href="https://wa.me/6281234567890" class="btn-primary" target="_blank" rel="noopener">
+            Konsultasi Gratis
+          </a>
+          <a href="#layanan" class="btn-ghost">Lihat Layanan ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-n">500+</span>
+            <span class="stat-l">iPhone Diperbaiki</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-n">90 Hari</span>
+            <span class="stat-l">Garansi Servis</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-n">5.0 ★</span>
+            <span class="stat-l">Rating Pelanggan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Layanan — content RIGHT, iPhone LEFT -->
+    <section id="layanan" class="panel panel-right">
+      <div class="panel-content">
+        <span class="label">✦ Apa yang Kami Kerjakan</span>
+        <h2 class="section-title">Layanan<br><em>Unggulan</em></h2>
+        <div class="card-list">
+          <div class="card">
+            <div class="card-icon">🖥</div>
+            <div class="card-body">
+              <h4>Ganti Layar</h4>
+              <p>LCD & OLED Original — jernih dan responsif</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔋</div>
+            <div class="card-body">
+              <h4>Ganti Baterai</h4>
+              <p>Baterai original, kapasitas penuh, garansi 6 bulan</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">💧</div>
+            <div class="card-body">
+              <h4>Perbaikan Air</h4>
+              <p>Recovery profesional untuk water damage</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔧</div>
+            <div class="card-body">
+              <h4>Servis Lainnya</h4>
+              <p>Kamera, speaker, charging port & lainnya</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Keunggulan — content LEFT, iPhone RIGHT -->
+    <section id="keunggulan" class="panel">
+      <div class="panel-content">
+        <span class="label">✦ Kenapa Pilih iCare</span>
+        <h2 class="section-title">Standar<br><em>Apple-Grade</em></h2>
+        <div class="advantage-list">
+          <div class="adv-item">
+            <div class="adv-check">✓</div>
+            <div>
+              <h4>Teknisi Berpengalaman</h4>
+              <p>Lebih dari 10 tahun spesialisasi perbaikan iPhone</p>
+            </div>
+          </div>
+          <div class="adv-item">
+            <div class="adv-check">✓</div>
+            <div>
+              <h4>Spare Part Original / OEM</h4>
+              <p>Komponen berkualitas untuk hasil terbaik</p>
+            </div>
+          </div>
+          <div class="adv-item">
+            <div class="adv-check">✓</div>
+            <div>
+              <h4>Garansi 90 Hari</h4>
+              <p>Servis ulang gratis jika ada masalah</p>
+            </div>
+          </div>
+          <div class="adv-item">
+            <div class="adv-check">✓</div>
+            <div>
+              <h4>Harga Transparan</h4>
+              <p>Estimasi biaya sebelum perbaikan dimulai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: CTA — centered -->
+    <section id="cta" class="panel panel-center">
+      <div class="panel-content cta-wrap">
+        <span class="label">✦ Hubungi Kami</span>
+        <h2 class="section-title">Siap Memperbaiki<br><em>iPhone Kamu?</em></h2>
+        <p class="cta-sub">
+          Konsultasi gratis, tanpa biaya diagnosis.<br>
+          Hubungi via WhatsApp atau kunjungi toko kami.
+        </p>
+        <a href="https://wa.me/6281234567890" class="btn-primary btn-lg" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat WhatsApp Sekarang
+        </a>
+        <div class="cta-details">
+          <div class="cta-detail-item">
+            <span>📍</span>
+            <span>Jl. Contoh No. 123, Banyuwangi, Jawa Timur</span>
+          </div>
+          <div class="cta-detail-item">
+            <span>⏰</span>
+            <span>Senin – Sabtu &nbsp;·&nbsp; 09.00 – 18.00 WIB</span>
+          </div>
+          <div class="cta-detail-item">
+            <span>📞</span>
+            <span>0812-3456-7890</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Scroll Hint -->
+  <div class="scroll-hint" id="scroll-hint">
+    <div class="scroll-hint-arrow"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <p>© 2025 iCare Banyuwangi &nbsp;·&nbsp; Premium iPhone Service Center</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
